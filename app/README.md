@@ -3,6 +3,7 @@
 Interface utilisateur du firmware MeshCore autonome pour le M5Stack Cardputer ADV + Cap LoRa.
 
 - Installer : [FLASH.md](FLASH.md) (choix du fichier, flash dans le navigateur, touches)
+- Установка на русском: [FLASH.ru.md](FLASH.ru.md) (esptool в Windows)
 - Tester sur le matériel : [TESTS.md](TESTS.md)
 - Cartes hors ligne : [../../tools/tiles/README.md](../../tools/tiles/README.md)
 

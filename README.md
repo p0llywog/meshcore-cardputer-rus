@@ -85,8 +85,8 @@ esptool.py --chip esp32s3 write_flash 0x0 cardputer_adv_dual.bin
 ```
 
 The standalone, map and demo images are also laid out for M5Launcher, which gives them all the free
-flash for message history. A detailed,
-step-by-step guide (in French) is in [`app/FLASH.md`](app/FLASH.md).
+flash for message history. Detailed step-by-step guides are available in
+[French](app/FLASH.md) and [Russian](app/FLASH.ru.md).
 
 ## Building from source
 

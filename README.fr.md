@@ -87,8 +87,8 @@ esptool.py --chip esp32s3 write_flash 0x0 cardputer_adv_dual.bin
 ```
 
 Les images autonome, carte et démo sont aussi prévues pour M5Launcher, qui leur attribue toute la mémoire
-flash libre pour l'historique des messages. Un guide détaillé, pas à pas, se trouve dans
-[`app/FLASH.md`](app/FLASH.md).
+flash libre pour l'historique des messages. Des guides détaillés, pas à pas, sont disponibles en
+[français](app/FLASH.md) et en [russe](app/FLASH.ru.md).
 
 ## Compiler depuis les sources
 
