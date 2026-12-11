@@ -1,4 +1,5 @@
 #include "App.h"
+#include "Emoji.h"
 #include "Widgets.h"
 #include "Log.h"
 #include <string.h>
@@ -45,6 +46,7 @@ void App::loadThemes() {
 }
 
 void App::begin(Screen* root) {
+  installEmojiRenderer(_g);
   i18n::set(_svc.settings->get().language);
   loadThemes();
   applyTheme();

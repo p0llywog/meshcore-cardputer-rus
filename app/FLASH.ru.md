@@ -1,11 +1,12 @@
-# Прошивка Cardputer ADV с поддержкой кириллицы в Windows
+# Прошивка Cardputer ADV с кириллицей и эмодзи в Windows
 
 Эта инструкция предназначена для **M5Stack Cardputer ADV (ESP32-S3)** и полного dual-образа
-`cardputer_adv_dual_cyrillic.bin` из релиза **cyrillic-v1**. Образ содержит автономную клавиатурную
-прошивку и Bluetooth companion, и записывается целиком с адреса **`0x0`**.
+`cardputer_adv_dual_emoji.bin` из предварительного релиза **emoji-v1**. Образ содержит автономную
+клавиатурную прошивку и Bluetooth companion, и записывается целиком с адреса **`0x0`**.
 
-> Релиз проверен владельцем репозитория на реальном Cardputer ADV. Перед обновлением всё равно
-> рекомендуется сделать резервную копию.
+> Поддержка кириллицы проверена владельцем репозитория на реальном Cardputer ADV. Эмодзи — новая
+> предварительная функция, которая ещё требует аппаратной проверки. Перед обновлением рекомендуется
+> сделать резервную копию.
 
 ## 1. Сохраните данные
 
@@ -36,18 +37,18 @@ py -m esptool version
 ## 3. Скачайте и проверьте образ
 
 Скачайте
-[`cardputer_adv_dual_cyrillic.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/cyrillic-v1/cardputer_adv_dual_cyrillic.bin)
+[`cardputer_adv_dual_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v1/cardputer_adv_dual_emoji.bin)
 в папку **Загрузки**, затем задайте путь к файлу и проверьте его SHA-256:
 
 ```powershell
-$firmware = "$env:USERPROFILE\Downloads\cardputer_adv_dual_cyrillic.bin"
+$firmware = "$env:USERPROFILE\Downloads\cardputer_adv_dual_emoji.bin"
 (Get-FileHash $firmware -Algorithm SHA256).Hash
 ```
 
 Ожидаемый результат:
 
 ```text
-87512DBF1DDB92B6E0578C52FDC9DDBECEA03F089FCA238DF9A6EED06D7F1802
+F930B3AE783DC6E085CA642EE7126D06F9B021928C8687C5D264757A2E743A19
 ```
 
 Если хеш отличается, не прошивайте файл: удалите его и скачайте заново.
@@ -87,7 +88,7 @@ py -m esptool --chip esp32s3 --port $port --baud 460800 write-flash 0x0 $firmwar
 
 После прошивки отключите и повторно подключите USB-кабель либо перезагрузите устройство.
 
-## 6. Проверьте кириллицу
+## 6. Проверьте кириллицу и эмодзи
 
 1. Откройте чат или канал.
 2. Нажмите **Ctrl + Пробел**, чтобы переключиться с QWERTY на **ЙЦУКЕН**.
@@ -95,8 +96,11 @@ py -m esptool --chip esp32s3 --port $port --baud 460800 write-flash 0x0 $firmwar
 4. Используйте **Shift** для заглавных букв и проверьте буквы **Ё/ё**.
 5. Проверьте чтение входящего русского сообщения, Backspace, отправку и повторное открытие чата
    после перезагрузки.
+6. Проверьте эмодзи в тексте сообщений и именах контактов. Поддерживаемые символы отображаются
+   монохромными значками, остальные — видимым заполнителем.
 
 Ограничение сообщения составляет **160 байт**, поэтому обычно помещается около **80 русских букв**.
+Один эмодзи занимает несколько байт и дополнительно уменьшает доступную длину текста.
 
 ## Если возникли ошибки
 

@@ -6,7 +6,7 @@
 #   make wire     real MeshCore code on a simulated air (wire/test_wire.cpp): packets, repeaters, regions, path sizes
 #   make dbtest   the SQLite trial of docs/storage on the PC, with the device library's SQLite (dbtest/)
 #   make clean      remove the build outputs (keeps LovyanGFX); make distclean removes everything
-LGFX_VERSION ?= 1.2.7
+LGFX_VERSION ?= 1.3.1
 BUILD        ?= build
 LGFX_DIR     ?= $(BUILD)/LovyanGFX
 CXX          ?= g++

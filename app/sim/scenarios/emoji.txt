@@ -1,0 +1,40 @@
+# Monochrome emoji in contact names, titles, message text and wrapping.
+time 1793541600
+rx 😊Alice Привет 😀 😂 😍 ❤️ 👍 🔥 ✨ 🚀 🥳
+expect-unread 1
+wait 3000
+key m
+expect-screen Messages
+shot 50_emoji_conversations
+key enter
+expect-screen 😊Alice
+expect-last 😊Alice received Привет 😀 😂 😍 ❤️ 👍 🔥 ✨ 🚀 🥳
+shot 51_emoji_chat
+
+# Unknown emoji must leave a visible fallback instead of an empty dummy glyph.
+rx 🚀Bob Проверка 🫠 и сердечко ❤️
+wait 3000
+key esc
+expect-screen Messages
+shot 52_emoji_unread_name
+key enter
+expect-screen 🚀Bob
+expect-last 🚀Bob received Проверка 🫠 и сердечко ❤️
+shot 53_emoji_fallback
+
+# Contact list and detail screens use the same renderer and text metrics.
+key esc
+key esc
+expect-screen Home
+key c
+expect-screen Contacts (2)
+shot 54_emoji_contacts
+key enter
+expect-screen Contact
+shot 55_emoji_contact_detail
+
+reboot
+expect-screen Home
+key c
+expect-screen Contacts (2)
+shot 56_emoji_after_reboot

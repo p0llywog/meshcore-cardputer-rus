@@ -29,9 +29,10 @@ appears and narrows as you type; press **Enter** to tag the highlighted name. A 
 orange and notifies you like a private message, even on a busy channel. Tags use the same `@[name]` form as the
 MeshCore phone app.
 
-**Cyrillic.** Incoming and outgoing messages use UTF-8, and the built-in fonts include Cyrillic alongside the French
-accents. In a conversation, **Ctrl+Space** switches between QWERTY and the Russian JCUKEN layout; **Shift** selects
-uppercase letters. The help line shows **RU** while the Russian layout is active.
+**Cyrillic and emoji.** Incoming and outgoing messages use UTF-8, and the built-in fonts include Cyrillic alongside
+the French accents. In a conversation, **Ctrl+Space** switches between QWERTY and the Russian JCUKEN layout; **Shift**
+selects uppercase letters. The help line shows **RU** while the Russian layout is active. Common emoji are drawn as
+small monochrome icons in messages and contact names; less common or unsupported characters get a visible fallback.
 
 **Radio settings outside Europe.** *Settings → Radio preset*, then **Enter**, lists the presets of the MeshCore app
 for the USA, Canada, Australia, New Zealand, Brazil, Thailand, Vietnam and several European countries. Your Cardputer
