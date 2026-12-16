@@ -11,7 +11,7 @@
 //                                  optional prefixes fn+ shift+ ctrl+ alt+   (e.g. key fn+;  key bksp*5)
 //   type <text>                    type each character of <text> (everything after "type ", spaces included)
 //   rx <from> <text...>            receive a direct message (creates the contact if unknown)
-//   rxch <channel> <from> <text>   receive a message on a joined channel (e.g. Public)
+//   rxch <channel> <from> <text>   receive on a joined channel; quote <from> if it contains spaces
 //   hear <name> <snr>              a neighbour advert is heard (new contact => notification)
 //   nearby <name> <snrThere> <snrHere>  a repeater in direct range answers the next searches (name: no spaces)
 //   nearby none                    no repeater in range
@@ -322,7 +322,7 @@ int main(int argc, char** argv) {
     } else if (cmd == "rx") {
       std::string from; ls >> from; mesh.receive(from, rest(ls)); runFor(LOOP_MS);
     } else if (cmd == "rxch") {
-      std::string ch, from; ls >> ch >> from; mesh.receiveChannel(ch, from, rest(ls)); runFor(LOOP_MS);
+      std::string ch, from; ls >> ch >> std::quoted(from); mesh.receiveChannel(ch, from, rest(ls)); runFor(LOOP_MS);
     } else if (cmd == "rxroute") {
       std::string ch, from, kind, hashes; int idBytes = 1;
       ls >> ch >> from >> kind >> idBytes >> hashes;
@@ -644,6 +644,16 @@ int main(int argc, char** argv) {
       ConvKey k = mesh.keyByName(conv);
       int got = k.valid() ? (int)mesh.messages().total(k) : -1;
       if (want != got) { fprintf(stderr, "line %d: FAIL expected %d messages in %s, got %d\n", lineNo, want, conv.c_str(), got); g_failures++; }
+    } else if (cmd == "expect-last-sender") {
+      std::string conv, want; ls >> conv >> std::quoted(want);
+      ConvKey k = mesh.keyByName(conv);
+      StoredMsg m;
+      if (!k.valid() || mesh.messages().loadRecent(k, &m, 1, 0) != 1) {
+        fprintf(stderr, "line %d: FAIL no message in %s\n", lineNo, conv.c_str()); g_failures++;
+      } else if (want != m.sender) {
+        fprintf(stderr, "line %d: FAIL last sender of %s: expected '%s', got '%s'\n", lineNo, conv.c_str(), want.c_str(), m.sender);
+        g_failures++;
+      }
     } else if (cmd == "expect-last") {
       std::string conv, state; ls >> conv >> state; std::string text = rest(ls);
       static const char* const names[] = {"received", "pending", "sent", "sent", "delivered", "failed", "channel"};

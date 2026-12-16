@@ -38,3 +38,17 @@ expect-screen Home
 key c
 expect-screen Contacts (2)
 shot 56_emoji_after_reboot
+
+# Regression from hardware: an emoji in the sender's name must stay on the name line.
+rxch Public "nupam ☠️" Чокак, славяне
+wait 3000
+key esc
+key esc
+expect-screen Home
+key m
+expect-screen Messages
+key enter
+expect-screen Public
+expect-last-sender Public "nupam ☠️"
+expect-last Public received Чокак, славяне
+shot 57_emoji_channel_sender

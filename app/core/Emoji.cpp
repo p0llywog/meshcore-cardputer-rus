@@ -384,6 +384,20 @@ const Bitmap CLOCK = {
   "..##....##..",
   "....####....",
 };
+const Bitmap SKULL = {
+  "...######...",
+  "..########..",
+  ".##########.",
+  ".##########.",
+  ".##..##..##.",
+  ".##..##..##.",
+  ".###....###.",
+  "..########..",
+  "...##.##....",
+  "..#.#..#.#..",
+  ".#...##...#.",
+  "..#......#..",
+};
 const Bitmap UNKNOWN = {
   "###########.",
   "#..........#",
@@ -424,6 +438,7 @@ const Glyph GLYPHS[] = {
   {0x274C, CROSS}, {0x2716, CROSS}, {0x1F4A9, POOP},
   {0x1F934, PRINCE}, {0x1F478, PRINCE},
   {0x1F4CD, LOCATION_PIN}, {0x1F4CC, LOCATION_PIN}, {0x1F9ED, COMPASS},
+  {0x2620, SKULL}, {0x1F480, SKULL},
 };
 
 const char* const* bitmapFor(uint32_t code) {
