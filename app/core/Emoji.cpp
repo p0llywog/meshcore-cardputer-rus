@@ -461,6 +461,17 @@ int32_t drawEmoji(lgfx::LGFXBase* gfx, int32_t x, int32_t y, uint32_t code, int3
   // LovyanGFX reserves one square for every unsupported code point. Keep the
   // same advance for modifiers, but do not draw an extra box in joined emoji.
   if (invisibleModifier(code)) return height;
+  // LGFXBase::draw_string() subtracts the font's default y_offset before
+  // calling the emoji callback. Regular glyphs add it back in drawChar();
+  // do the same here so emoji share the text's top edge instead of dropping
+  // by the U8g2 baseline (which can equal the following line's position).
+  lgfx::FontMetrics metrics = {};
+  const lgfx::IFont* font = gfx->getFont();
+  if (font) {
+    font->getDefaultMetric(&metrics);
+    const int32_t sy = 65536 * gfx->getTextSizeY();
+    y += (metrics.y_offset * sy) >> 16;
+  }
   const char* const* bitmap = bitmapFor(code);
   for (int dy = 0; dy < height; dy++) {
     const char* row = bitmap[(dy * BITMAP_SIZE) / height];
