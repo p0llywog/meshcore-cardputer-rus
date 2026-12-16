@@ -45,7 +45,7 @@ $(LGFX_STAMP):
 $(LGFX_LIB): $(LGFX_STAMP)
 	@mkdir -p $(BUILD)/lgfx
 	@set -e; for f in $$(find $(LGFX_DIR)/src/lgfx -name '*.cpp' -not -path '*/platforms/*') \
-	                $(LGFX_DIR)/src/lgfx/v1/platforms/framebuffer/common.cpp; do \
+	                ; do \
 	  o=$(BUILD)/lgfx/$$(echo $$f | sed 's|/|_|g').o; \
 	  $(CXX) $(CXXFLAGS) -w -c $$f -o $$o; done
 	@set -e; for f in $$(find $(LGFX_DIR)/src/lgfx -name '*.c'); do \
