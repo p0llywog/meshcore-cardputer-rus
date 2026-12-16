@@ -1,7 +1,7 @@
 # Прошивка Cardputer ADV с кириллицей и эмодзи в Windows
 
 Эта инструкция предназначена для **M5Stack Cardputer ADV (ESP32-S3)** и предварительного релиза
-**emoji-v2**. В нём доступны два варианта:
+**emoji-v3**. В нём доступны два варианта:
 
 - `cardputer_adv_dual_emoji.bin` — автономная клавиатурная прошивка с картой и Bluetooth companion;
   записывается целиком с адреса **`0x0`** по инструкции из разделов 2–6.
@@ -42,7 +42,7 @@ py -m esptool version
 ## 3. Скачайте и проверьте образ
 
 Скачайте
-[`cardputer_adv_dual_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v2/cardputer_adv_dual_emoji.bin)
+[`cardputer_adv_dual_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v3/cardputer_adv_dual_emoji.bin)
 в папку **Загрузки**, затем задайте путь к файлу и проверьте его SHA-256:
 
 ```powershell
@@ -53,7 +53,7 @@ $firmware = "$env:USERPROFILE\Downloads\cardputer_adv_dual_emoji.bin"
 Ожидаемый результат:
 
 ```text
-3007643412BA1B7953AE76A4F5CA57E67F9A25429B65EC1C8FB753F9384F544C
+8585CB3C0BCCF20D2DF2D1F318613C2D813BC40E6D92FF166EFD76F0FC39E2E6
 ```
 
 Если хеш отличается, не прошивайте файл: удалите его и скачайте заново.
@@ -116,11 +116,11 @@ py -m esptool --chip esp32s3 --port $port --baud 460800 write-flash 0x0 $firmwar
 1. Выполните резервное копирование из [раздела 1](#1-сохраните-данные): M5Launcher может очистить раздел
    с настройками, контактами и сообщениями.
 2. Скачайте
-   [`cardputer_adv_standalone_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v2/cardputer_adv_standalone_emoji.bin).
-   Размер файла — **1 093 888 байт**, SHA-256:
+   [`cardputer_adv_standalone_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v3/cardputer_adv_standalone_emoji.bin).
+   Размер файла — **1 093 920 байт**, SHA-256:
 
    ```text
-   07BA48E06502187E4B7371EEE3D4EDB4F965D4AF647660ED6BF3B334E625AC7A
+   FD7F3CE499960D89DBA0B98F3B7416D6596833CCF14C05E627DC9B60AE70643C
    ```
 
    При необходимости проверьте скачанный файл в PowerShell:
