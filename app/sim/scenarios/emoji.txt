@@ -11,15 +11,15 @@ expect-screen 😊Alice
 expect-last 😊Alice received Привет 😀 😂 😍 ❤️ 👍 🔥 ✨ 🚀 🥳
 shot 51_emoji_chat
 
-# Unknown emoji must leave a visible fallback instead of an empty dummy glyph.
-rx 🚀Bob Проверка 🫠 и сердечко ❤️
+# Regression: emoji seen in a real bot message, plus an unknown emoji fallback.
+rx 🚀Bob 🤴 Sunbuk, 📍 Северное Бутово, 🧭 db6b→88be→b300→e89c (4), 🕒 14:27. Проверка 🫠 и сердечко ❤️
 wait 3000
 key esc
 expect-screen Messages
 shot 52_emoji_unread_name
 key enter
 expect-screen 🚀Bob
-expect-last 🚀Bob received Проверка 🫠 и сердечко ❤️
+expect-last 🚀Bob received 🤴 Sunbuk, 📍 Северное Бутово, 🧭 db6b→88be→b300→e89c (4), 🕒 14:27. Проверка 🫠 и сердечко ❤️
 shot 53_emoji_fallback
 
 # Contact list and detail screens use the same renderer and text metrics.

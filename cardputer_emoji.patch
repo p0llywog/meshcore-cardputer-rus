@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index d414494..36ddca0 100644
+index d414494..1c97f24 100644
 --- a/README.md
 +++ b/README.md
 @@ -29,6 +29,11 @@ appears and narrows as you type; press **Enter** to tag the highlighted name. A
@@ -14,14 +14,18 @@ index d414494..36ddca0 100644
  **Radio settings outside Europe.** *Settings → Radio preset*, then **Enter**, lists the presets of the MeshCore app
  for the USA, Canada, Australia, New Zealand, Brazil, Thailand, Vietnam and several European countries. Your Cardputer
  only talks with nodes on the same preset: ask your local mesh which one it uses. *Custom…*, at the end of the list,
-@@ -81,8 +86,8 @@ esptool.py --chip esp32s3 write_flash 0x0 cardputer_adv_dual.bin
+@@ -81,8 +86,12 @@ esptool.py --chip esp32s3 write_flash 0x0 cardputer_adv_dual.bin
  ```
  
  The standalone, map and demo images are also laid out for M5Launcher, which gives them all the free
 -flash for message history. A detailed,
 -step-by-step guide (in French) is in [`app/FLASH.md`](app/FLASH.md).
-+flash for message history. Detailed step-by-step guides are available in
-+[French](app/FLASH.md) and [Russian](app/FLASH.ru.md).
++flash for message history. The `emoji-v2` prerelease includes
++[`cardputer_adv_standalone_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v2/cardputer_adv_standalone_emoji.bin),
++an app-only standalone build with Cyrillic and emoji support, without Bluetooth companion or dual-boot.
++To install it, copy the file to a microSD card and select it under **SD** in M5Launcher. Back up first with
++**Settings → Save to SD**, because M5Launcher may erase the data partition. Detailed step-by-step guides are
++available in [French](app/FLASH.md) and [Russian](app/FLASH.ru.md).
  
  ## Building from source
  
@@ -58,10 +62,10 @@ index 22b756d..aadf289 100644
    virtual bool wantsText() const { return false; }
 diff --git a/app/core/Emoji.cpp b/app/core/Emoji.cpp
 new file mode 100644
-index 0000000..cc8bab4
+index 0000000..bfae0c2
 --- /dev/null
 +++ b/app/core/Emoji.cpp
-@@ -0,0 +1,405 @@
+@@ -0,0 +1,466 @@
 +#include "Emoji.h"
 +
 +namespace {
@@ -392,6 +396,62 @@ index 0000000..cc8bab4
 +  "............",
 +  "............",
 +};
++const Bitmap PRINCE = {
++  "..#..#..#...",
++  "..########..",
++  "..#.#..#.#..",
++  "...######...",
++  "..########..",
++  ".#........#.",
++  ".#.#....#.#.",
++  ".#........#.",
++  ".#..####..#.",
++  "..#......#..",
++  "...######...",
++  "............",
++};
++const Bitmap LOCATION_PIN = {
++  "...######...",
++  "..########..",
++  ".##########.",
++  "###......###",
++  "##...##...##",
++  "##...##...##",
++  "###......###",
++  ".##########.",
++  "..########..",
++  "...######...",
++  "....####....",
++  ".....##.....",
++};
++const Bitmap COMPASS = {
++  "....####....",
++  "..##....##..",
++  ".#........#.",
++  "#....##....#",
++  "#...####...#",
++  "#..##.##...#",
++  "#...##.##..#",
++  "#...####...#",
++  "#....##....#",
++  ".#........#.",
++  "..##....##..",
++  "....####....",
++};
++const Bitmap CLOCK = {
++  "....####....",
++  "..##....##..",
++  ".#...##...#.",
++  "#....##....#",
++  "#....##....#",
++  "#....##....#",
++  "#....#####.#",
++  "#..........#",
++  "#..........#",
++  ".#........#.",
++  "..##....##..",
++  "....####....",
++};
 +const Bitmap UNKNOWN = {
 +  "###########.",
 +  "#..........#",
@@ -430,18 +490,23 @@ index 0000000..cc8bab4
 +  {0x2728, SPARKLES}, {0x1F387, SPARKLES}, {0x1F680, ROCKET},
 +  {0x2B50, STAR}, {0x1F31F, STAR}, {0x2705, CHECK}, {0x2714, CHECK},
 +  {0x274C, CROSS}, {0x2716, CROSS}, {0x1F4A9, POOP},
++  {0x1F934, PRINCE}, {0x1F478, PRINCE},
++  {0x1F4CD, LOCATION_PIN}, {0x1F4CC, LOCATION_PIN}, {0x1F9ED, COMPASS},
 +};
 +
 +const char* const* bitmapFor(uint32_t code) {
 +  for (const auto& glyph : GLYPHS) {
 +    if (glyph.code == code) return glyph.bitmap;
 +  }
++  // Clock faces U+1F550 (one o'clock) through U+1F567 (twelve-thirty).
++  if (code >= 0x1F550 && code <= 0x1F567) return CLOCK;
 +  return UNKNOWN;
 +}
 +
 +bool invisibleModifier(uint32_t code) {
-+  return code == 0x200D || code == 0x20E3 || (code >= 0x1F3FB && code <= 0x1F3FF) ||
-+         (code >= 0xE0020 && code <= 0xE007F);
++  return code == 0x200D || code == 0x20E3 || code == 0xFE0E || code == 0xFE0F ||
++         (code >= 0x1F3FB && code <= 0x1F3FF) || (code >= 0xE0020 && code <= 0xE007F) ||
++         (code >= 0xE0100 && code <= 0xE01EF);
 +}
 +
 +int32_t drawEmoji(lgfx::LGFXBase* gfx, int32_t x, int32_t y, uint32_t code, int32_t height) {
@@ -1239,7 +1304,7 @@ index 0000000..298aeca
 +shot 43_cyrillic_after_reboot
 diff --git a/app/sim/scenarios/emoji.txt b/app/sim/scenarios/emoji.txt
 new file mode 100644
-index 0000000..6451273
+index 0000000..470e7af
 --- /dev/null
 +++ b/app/sim/scenarios/emoji.txt
 @@ -0,0 +1,40 @@
@@ -1256,15 +1321,15 @@ index 0000000..6451273
 +expect-last 😊Alice received Привет 😀 😂 😍 ❤️ 👍 🔥 ✨ 🚀 🥳
 +shot 51_emoji_chat
 +
-+# Unknown emoji must leave a visible fallback instead of an empty dummy glyph.
-+rx 🚀Bob Проверка 🫠 и сердечко ❤️
++# Regression: emoji seen in a real bot message, plus an unknown emoji fallback.
++rx 🚀Bob 🤴 Sunbuk, 📍 Северное Бутово, 🧭 db6b→88be→b300→e89c (4), 🕒 14:27. Проверка 🫠 и сердечко ❤️
 +wait 3000
 +key esc
 +expect-screen Messages
 +shot 52_emoji_unread_name
 +key enter
 +expect-screen 🚀Bob
-+expect-last 🚀Bob received Проверка 🫠 и сердечко ❤️
++expect-last 🚀Bob received 🤴 Sunbuk, 📍 Северное Бутово, 🧭 db6b→88be→b300→e89c (4), 🕒 14:27. Проверка 🫠 и сердечко ❤️
 +shot 53_emoji_fallback
 +
 +# Contact list and detail screens use the same renderer and text metrics.

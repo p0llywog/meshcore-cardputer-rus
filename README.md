@@ -86,8 +86,8 @@ esptool.py --chip esp32s3 write_flash 0x0 cardputer_adv_dual.bin
 ```
 
 The standalone, map and demo images are also laid out for M5Launcher, which gives them all the free
-flash for message history. The `emoji-v1` prerelease includes
-[`cardputer_adv_standalone_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v1/cardputer_adv_standalone_emoji.bin),
+flash for message history. The `emoji-v2` prerelease includes
+[`cardputer_adv_standalone_emoji.bin`](https://github.com/p0llywog/meshcore-cardputer-rus/releases/download/emoji-v2/cardputer_adv_standalone_emoji.bin),
 an app-only standalone build with Cyrillic and emoji support, without Bluetooth companion or dual-boot.
 To install it, copy the file to a microSD card and select it under **SD** in M5Launcher. Back up first with
 **Settings → Save to SD**, because M5Launcher may erase the data partition. Detailed step-by-step guides are

@@ -328,6 +328,62 @@ const Bitmap POOP = {
   "............",
   "............",
 };
+const Bitmap PRINCE = {
+  "..#..#..#...",
+  "..########..",
+  "..#.#..#.#..",
+  "...######...",
+  "..########..",
+  ".#........#.",
+  ".#.#....#.#.",
+  ".#........#.",
+  ".#..####..#.",
+  "..#......#..",
+  "...######...",
+  "............",
+};
+const Bitmap LOCATION_PIN = {
+  "...######...",
+  "..########..",
+  ".##########.",
+  "###......###",
+  "##...##...##",
+  "##...##...##",
+  "###......###",
+  ".##########.",
+  "..########..",
+  "...######...",
+  "....####....",
+  ".....##.....",
+};
+const Bitmap COMPASS = {
+  "....####....",
+  "..##....##..",
+  ".#........#.",
+  "#....##....#",
+  "#...####...#",
+  "#..##.##...#",
+  "#...##.##..#",
+  "#...####...#",
+  "#....##....#",
+  ".#........#.",
+  "..##....##..",
+  "....####....",
+};
+const Bitmap CLOCK = {
+  "....####....",
+  "..##....##..",
+  ".#...##...#.",
+  "#....##....#",
+  "#....##....#",
+  "#....##....#",
+  "#....#####.#",
+  "#..........#",
+  "#..........#",
+  ".#........#.",
+  "..##....##..",
+  "....####....",
+};
 const Bitmap UNKNOWN = {
   "###########.",
   "#..........#",
@@ -366,18 +422,23 @@ const Glyph GLYPHS[] = {
   {0x2728, SPARKLES}, {0x1F387, SPARKLES}, {0x1F680, ROCKET},
   {0x2B50, STAR}, {0x1F31F, STAR}, {0x2705, CHECK}, {0x2714, CHECK},
   {0x274C, CROSS}, {0x2716, CROSS}, {0x1F4A9, POOP},
+  {0x1F934, PRINCE}, {0x1F478, PRINCE},
+  {0x1F4CD, LOCATION_PIN}, {0x1F4CC, LOCATION_PIN}, {0x1F9ED, COMPASS},
 };
 
 const char* const* bitmapFor(uint32_t code) {
   for (const auto& glyph : GLYPHS) {
     if (glyph.code == code) return glyph.bitmap;
   }
+  // Clock faces U+1F550 (one o'clock) through U+1F567 (twelve-thirty).
+  if (code >= 0x1F550 && code <= 0x1F567) return CLOCK;
   return UNKNOWN;
 }
 
 bool invisibleModifier(uint32_t code) {
-  return code == 0x200D || code == 0x20E3 || (code >= 0x1F3FB && code <= 0x1F3FF) ||
-         (code >= 0xE0020 && code <= 0xE007F);
+  return code == 0x200D || code == 0x20E3 || code == 0xFE0E || code == 0xFE0F ||
+         (code >= 0x1F3FB && code <= 0x1F3FF) || (code >= 0xE0020 && code <= 0xE007F) ||
+         (code >= 0xE0100 && code <= 0xE01EF);
 }
 
 int32_t drawEmoji(lgfx::LGFXBase* gfx, int32_t x, int32_t y, uint32_t code, int32_t height) {
