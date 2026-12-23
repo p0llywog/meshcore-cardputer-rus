@@ -65,6 +65,6 @@ key enter
 expect-screen Réglages
 expect-setting name Юля
 reboot
-expect-screen Home
+expect-screen Accueil
 expect-setting layout 1
 expect-setting name Юля
