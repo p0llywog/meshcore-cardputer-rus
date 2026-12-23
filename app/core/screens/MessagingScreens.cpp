@@ -1034,8 +1034,10 @@ void ContactsScreen::remember(MeshService& mesh) {
 }
 
 bool ContactsScreen::onKey(App& app, const KeyEvent& raw) {
-  // While searching the screen takes text, but ; . , / ` keep moving and going back: names hardly hold them
-  const KeyEvent e = wantsText() && raw.code == KeyCode::Char && strchr(";.,/`", raw.ch) && !(raw.mods & MOD_FN)
+  // ASCII punctuation keeps its navigation shortcuts. A layout-mapped UTF-8 letter
+  // (RU ; => ж, , => б, . => ю, ` => ё) must remain text instead.
+  const bool asciiPunctuation = raw.text[0] == raw.ch && raw.text[1] == 0;
+  const KeyEvent e = wantsText() && asciiPunctuation && raw.code == KeyCode::Char && strchr(";.,/`", raw.ch) && !(raw.mods & MOD_FN)
                          ? toNavigation(raw) : raw;
   MeshService& mesh = *app.services().mesh;
   syncSelection(mesh);

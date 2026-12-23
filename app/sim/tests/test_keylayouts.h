@@ -49,7 +49,7 @@ TEST(channel_sender_is_kept_and_cut_between_utf8_characters) {
   splitChannelText("Алексей-Александров-ABCDEFGHI: Привет", sender, sizeof(sender), body, sizeof(body));
   CHECK(!strcmp(sender, "Алексей-Але"));
   CHECK(!strcmp(body, "Привет"));
-  CHECK_EQ(strlen(sender), 22);
+  CHECK_EQ(strlen(sender), 21);
 
   splitChannelText("nupam ☠️: Чокак, славяне", sender, sizeof(sender), body, sizeof(body));
   CHECK(!strcmp(sender, "nupam ☠️"));

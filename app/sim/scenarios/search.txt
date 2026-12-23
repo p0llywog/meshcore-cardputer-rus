@@ -69,4 +69,9 @@ key ctrl+space
 type fk
 expect-screen Cherche : ал_ (1)
 shot s6_search_cyrillic_fr
+# JCUKEN punctuation positions are letters, not the Latin navigation shortcuts.
+key bksp*2
+key ;
+expect-screen Cherche : ж_ (0)
+key bksp
 key ctrl+space
