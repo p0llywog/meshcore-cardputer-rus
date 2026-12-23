@@ -55,6 +55,14 @@ récemment apparaît et se réduit à chaque lettre ; **Entrée** tague le nom e
 ressort en orange et vous prévient comme un message privé, même sur un canal animé. Les tags ont la même forme
 `@[nom]` que dans l'application MeshCore pour téléphone.
 
+**Cyrillique et emoji.** *Réglages → Dispositions clavier* choisit les dispositions physiques actives (l'anglais reste
+toujours disponible). **Ctrl+Espace** passe de l'une à l'autre dans les conversations, la recherche de contacts, les
+noms, les mots de passe et tous les autres champs de texte ; la disposition active apparaît dans la barre supérieure et
+est conservée après un redémarrage. Le russe utilise JCUKEN, avec **Maj** pour les majuscules. La recherche de contacts
+ignore aussi bien la casse cyrillique que les accents latins. Les messages et les noms de contacts affichent le
+cyrillique et un ensemble d'emoji monochromes ; un emoji inconnu reçoit un symbole visible sans casser la ligne. Pendant
+la saisie, le compteur indique la place restante en **octets** (une lettre cyrillique ou un emoji UTF-8 en occupe plusieurs).
+
 **Réglages radio hors d'Europe.** *Réglages → Réglage radio*, puis **Entrée**, liste les réglages de l'application
 MeshCore pour les États-Unis, le Canada, l'Australie, la Nouvelle-Zélande, le Brésil, la Thaïlande, le Vietnam et
 plusieurs pays européens. Votre Cardputer ne parle qu'aux nœuds qui ont le même réglage : demandez à votre réseau

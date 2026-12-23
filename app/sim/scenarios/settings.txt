@@ -5,7 +5,14 @@ key s
 expect-screen Réglages
 shot 10_settings_top
 
-# Rename the node (row 2, under "Language / Langue"): erase "Cardputer-Sim", type "Raphaël-CPADV" (ë = Alt+e four times)
+# Keyboard layouts: Latin cannot be disabled; Russian can be enabled for Ctrl+Space.
+key .
+key /
+expect-setting layouts 1
+key ,
+expect-setting layouts 3
+
+# Rename the node (row 3, under "Keyboard layouts"): erase "Cardputer-Sim", type "Raphaël-CPADV" (ë = Alt+e four times)
 key .
 key enter
 expect-screen Nom de l'appareil

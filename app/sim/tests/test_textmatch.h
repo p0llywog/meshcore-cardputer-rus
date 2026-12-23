@@ -9,6 +9,10 @@ TEST(search_ignores_case_and_accents) {
   CHECK(contains("Sébastien", "seb"));
   CHECK(contains("Sébastien", "BAST"));
   CHECK(contains("Gaëlle 🦉", "gaelle"));
+  CHECK(contains("Алексей", "ал"));
+  CHECK(contains("Ёжик и Юля", "ёж"));
+  CHECK(contains("Алексей", "АЛЕК"));
+  CHECK(!contains("Алексей", "алё"));
   CHECK(contains("#🦉Gaultier", "🦉"));      // other characters still match themselves
   CHECK(contains("FR78 BDRC TESTRLY", "bdrc"));
   CHECK(contains("anything", ""));

@@ -51,6 +51,13 @@ appears and narrows as you type; press **Enter** to tag the highlighted name. A 
 orange and notifies you like a private message, even on a busy channel. Tags use the same `@[name]` form as the
 MeshCore phone app.
 
+**Cyrillic and emoji.** *Settings → Keyboard layouts* selects the enabled physical layouts (English is always
+available). **Ctrl+Space** switches between them in chats, contact search, names, passwords and every other text field;
+the active layout is shown in the top bar and is kept after a reboot. Russian uses JCUKEN, with **Shift** for capitals.
+Contact search ignores Cyrillic letter case as well as Latin accents. Messages and contact names render Cyrillic and a
+set of monochrome emoji; unsupported emoji get a visible placeholder instead of breaking the line. The compose counter
+shows the remaining message space in **bytes** (UTF-8 Cyrillic letters and emoji use more than one byte each).
+
 **Radio settings outside Europe.** *Settings → Radio preset*, then **Enter**, lists the presets of the MeshCore app
 for the USA, Canada, Australia, New Zealand, Brazil, Thailand, Vietnam and several European countries. Your Cardputer
 only talks with nodes on the same preset: ask your local mesh which one it uses. *Custom…*, at the end of the list,

@@ -39,6 +39,12 @@ que le firmware a détecté.
 
 ## Clavier (autonome) — si des touches ne marchent pas
 
+- [ ] Cyrillique et emoji : *Réglages → Dispositions clavier* sur `EN+RU`, puis **Ctrl+Espace** dans une conversation,
+      la recherche de contacts et le nom de l'appareil. Vérifier `EN`/`RU` dans la barre supérieure, les minuscules,
+      **Maj**, `Ё/ё`, Retour arrière et la conservation de la disposition après redémarrage. Refaire une saisie avec
+      l'interface en français. Recevoir un nom de contact et un message avec emoji, puis un long nom d'expéditeur de
+      canal : les lignes et les largeurs doivent rester correctes, y compris pour un emoji inconnu. Vérifier enfin que
+      le compteur de saisie indique les octets restants et que les aides `@:tag` et `Fn+;:select` restent présentes.
 - [ ] Log au démarrage : `TCA8418 keyboard ready (7x8 matrix ...)`, `INT high (idle)`.
 - [ ] Commande `keys on`, puis taper chaque rangée du clavier : une ligne `raw 0x.. key .. down -> r. c. -> KEY ...`
       par appui. **Copier les lignes des touches qui ne font rien ou la mauvaise lettre.**

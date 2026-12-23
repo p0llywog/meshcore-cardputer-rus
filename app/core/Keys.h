@@ -26,8 +26,9 @@ enum KeyMod : uint8_t {
 
 struct KeyEvent {
   KeyCode code = KeyCode::None;
-  char ch = 0;        // valid when code == Char (already shifted, e.g. 'A', '!')
+  char ch = 0;        // valid when code == Char (physical ASCII key, already shifted)
   uint8_t mods = 0;   // KeyMod bitmask held at the time of the press
+  char text[5] = {};  // App-level layout translation; empty outside text input
 
   bool is(char c) const { return code == KeyCode::Char && (ch == c || ch == (c ^ 0x20)); }
 };

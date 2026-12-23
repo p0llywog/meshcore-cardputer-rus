@@ -69,7 +69,9 @@
 //   shot <name>                    write <output_dir>/<name>.png
 //   expect-screen <title>          fail (exit 1) if the current screen title differs
 //   expect-unread <n>              fail if the unread counter differs
-//   expect-setting <field> <value> name|preset|tx|tz|timeout|brightness|sound|share|lang|wake|pathid|theme|dst|blur|autoshare|setup|telemetry (tz in minutes, bools 0/1)
+//   expect-setting <field> <value> name|preset|tx|tz|timeout|brightness|sound|share|lang|wake|pathid|theme|dst|blur|autoshare|setup|telemetry|layout|layouts (tz in minutes, bools 0/1)
+//   layouts <mask> <active>       enabled physical keyboard layouts and the active one (bit 0: Latin, bit 1: Russian)
+//   expect-last-sender <conv> <sender>   exact sender stored for the newest channel message; quote names containing spaces
 //   expect-convs <n>               number of conversations
 //   expect-msgs <conv> <n>         number of stored messages in a conversation (by name)
 //   expect-last <conv> <state> [text...]  state of the newest message: received|pending|sent|delivered|failed|channel|waiting
@@ -137,6 +139,7 @@
 #include <string>
 #include <glob.h>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 
@@ -333,7 +336,7 @@ int main(int argc, char** argv) {
     } else if (cmd == "rx") {
       std::string from; ls >> from; mesh.receive(from, rest(ls)); runFor(LOOP_MS);
     } else if (cmd == "rxch") {
-      std::string ch, from; ls >> ch >> from; mesh.receiveChannel(ch, from, rest(ls)); runFor(LOOP_MS);
+      std::string ch, from; ls >> ch >> std::quoted(from); mesh.receiveChannel(ch, from, rest(ls)); runFor(LOOP_MS);
     } else if (cmd == "rxroute") {
       std::string ch, from, kind, hashes; int idBytes = 1;
       ls >> ch >> from >> kind >> idBytes >> hashes;
@@ -441,6 +444,12 @@ int main(int argc, char** argv) {
       if (l == "en") s.language = LANG_EN;
       else if (l == "fr") s.language = LANG_FR;
       else { fprintf(stderr, "line %d: lang en|fr\n", lineNo); g_failures++; continue; }
+      settings.save(s); app.invalidate(); runFor(LOOP_MS);
+    } else if (cmd == "layouts") {
+      UiSettings s = settings.get();
+      int mask = 1, active = 0; ls >> mask >> active;
+      s.keyboardLayouts = (uint8_t)mask;
+      s.keyboardLayout = (uint8_t)active;
       settings.save(s); app.invalidate(); runFor(LOOP_MS);
     } else if (cmd == "name") {
       UiSettings s = settings.get(); std::string n = rest(ls);
@@ -665,6 +674,8 @@ int main(int argc, char** argv) {
       else if (field == "telemetry") got = std::to_string((int)s.telemetryMode);
       else if (field == "saver") got = std::to_string((int)s.saver);
       else if (field == "motion") got = std::to_string((int)s.motion);
+      else if (field == "layout") got = std::to_string((int)s.keyboardLayout);
+      else if (field == "layouts") got = std::to_string((int)s.keyboardLayouts);
       else got = "<unknown field>";
       if (want != got) { fprintf(stderr, "line %d: FAIL setting %s expected '%s', got '%s'\n", lineNo, field.c_str(), want.c_str(), got.c_str()); g_failures++; }
     } else if (cmd == "expect-convs") {
@@ -814,6 +825,16 @@ int main(int argc, char** argv) {
       ConvKey k = mesh.keyByName(conv);
       int got = k.valid() ? (int)mesh.messages().total(k) : -1;
       if (want != got) { fprintf(stderr, "line %d: FAIL expected %d messages in %s, got %d\n", lineNo, want, conv.c_str(), got); g_failures++; }
+    } else if (cmd == "expect-last-sender") {
+      std::string conv, want; ls >> conv >> std::quoted(want);
+      ConvKey k = mesh.keyByName(conv);
+      StoredMsg m;
+      if (!k.valid() || mesh.messages().loadRecent(k, &m, 1, 0) != 1) {
+        fprintf(stderr, "line %d: FAIL no message in %s\n", lineNo, conv.c_str()); g_failures++;
+      } else if (want != m.sender) {
+        fprintf(stderr, "line %d: FAIL last sender of %s: expected '%s', got '%s'\n", lineNo, conv.c_str(), want.c_str(), m.sender);
+        g_failures++;
+      }
     } else if (cmd == "expect-last") {
       std::string conv, state; ls >> conv >> state; std::string text = rest(ls);
       static const char* const names[] = {"received", "pending", "sent", "sent", "delivered", "failed", "channel", "waiting"};

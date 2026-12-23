@@ -260,6 +260,9 @@ struct UiSettings {
   uint16_t saverPrevTimeout = 60;
   // Motion (HARDWARE-1): 0 off, 1 pick up or shake to wake the screen, 2 that and face down = silent
   uint8_t motion = 2;
+  // Physical keyboard layouts (core/KeyLayouts): active index and enabled bitmask; Latin is bit 0 and always on.
+  uint8_t keyboardLayout = 0;
+  uint8_t keyboardLayouts = 3;
 };
 
 class SettingsService {

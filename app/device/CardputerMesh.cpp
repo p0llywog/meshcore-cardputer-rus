@@ -958,15 +958,8 @@ void CardputerMesh::onChannelMessageRecv(const mesh::GroupChannel& channel, mesh
   m.state = MSG_RECEIVED;
   m.rssi = (int16_t)radio_driver.getLastRSSI();
   MessageRoute::receivedOnChannel(m, *pkt);
-  // "sender: message"
-  const char* sep = strstr(text, ": ");
-  if (sep && sep - text < (int)sizeof(m.sender)) {
-    memcpy(m.sender, text, sep - text);
-    m.sender[sep - text] = 0;
-    utf8Copy(m.text, sizeof(m.text), sep + 2);
-  } else {
-    utf8Copy(m.text, sizeof(m.text), text);
-  }
+  // "sender: message": keep a long sender too, cut between UTF-8 characters.
+  splitChannelText(text, m.sender, sizeof(m.sender), m.text, sizeof(m.text));
   if (strcmp(m.sender, selfName()) == 0) return;   // our own message echoed back
   uint8_t prefix[4];
   memcpy(prefix, k.id, 4);

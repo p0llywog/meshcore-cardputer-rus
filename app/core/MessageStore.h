@@ -127,3 +127,5 @@ private:
 
 // Copies a UTF-8 string, truncating on a code point boundary.
 void utf8Copy(char* dst, size_t cap, const char* src);
+// Splits "sender: message"; even an overlong sender is kept, cut between UTF-8 characters.
+void splitChannelText(const char* text, char* sender, size_t senderCap, char* body, size_t bodyCap);

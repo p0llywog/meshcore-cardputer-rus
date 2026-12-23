@@ -8,11 +8,12 @@ contact Bob 1
 contact Élodie 0
 contact Robert 3
 contact Gaston 1
+contact Алексей 1
 
 key c
-expect-screen Contacts (6)
+expect-screen Contacts (7)
 key s
-expect-screen Search: _ (6)
+expect-screen Search: _ (7)
 type seb
 expect-screen Search: seb_ (1)
 shot s1_search_seb
@@ -38,13 +39,13 @@ expect-screen Search: elox_ (0)
 shot s3_nobody
 # ` stops the search: everyone again, letters are shortcuts again
 key `
-expect-screen Contacts (6)
+expect-screen Contacts (7)
 key `
 
 # --- "Write to...": typing searches at once
 key m
 key n
-expect-screen Write to... (6)
+expect-screen Write to... (7)
 type ga
 expect-screen Search: ga_ (2)
 shot s4_write_to_ga
@@ -61,3 +62,11 @@ key s
 type ELO
 expect-screen Cherche : ELO_ (1)
 shot s5_search_fr
+
+# The active physical layout also applies to contact search, including French UI.
+key bksp*3
+key ctrl+space
+type fk
+expect-screen Cherche : ал_ (1)
+shot s6_search_cyrillic_fr
+key ctrl+space

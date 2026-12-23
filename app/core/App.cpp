@@ -1,4 +1,6 @@
 #include "App.h"
+#include "Emoji.h"
+#include "KeyLayouts.h"
 #include "drivers/Safety.h"
 #include "drivers/MotionDetector.h"
 #include "drivers/Exporter.h"
@@ -57,6 +59,7 @@ void App::loadThemes() {
 }
 
 void App::begin(Screen* root) {
+  installEmojiRenderer(_g);
   i18n::set(_svc.settings->get().language);
   loadThemes();
   applyTheme();
@@ -411,7 +414,23 @@ void App::handleKey(const KeyEvent& raw) {
     _dirty = true;
     return;
   }
-  KeyEvent e = s->wantsText() ? raw : toNavigation(raw);
+  const bool textInput = s->wantsText();
+  if (textInput && raw.code == KeyCode::Char && raw.ch == ' ' && (raw.mods & MOD_CTRL)) {
+    UiSettings settings = _svc.settings->get();
+    if (keylayouts::enabledCount(settings.keyboardLayouts) > 1) {
+      settings.keyboardLayouts = keylayouts::sanitizeMask(settings.keyboardLayouts);
+      settings.keyboardLayout = keylayouts::nextActive(settings.keyboardLayout, settings.keyboardLayouts);
+      _svc.settings->save(settings);              // the active layout survives leaving the screen and rebooting
+    }
+    _dirty = true;
+    return;
+  }
+  KeyEvent e = textInput ? raw : toNavigation(raw);
+  if (textInput && e.code == KeyCode::Char) {
+    const UiSettings& settings = _svc.settings->get();
+    const uint8_t active = keylayouts::sanitizeActive(settings.keyboardLayout, settings.keyboardLayouts);
+    keylayouts::translate(active, e.ch, e.text);  // one translation point for chat, search, names and passwords
+  }
   // The tour (UX-18) sees the key first: a card to read keeps it
   if (_tutorial.active()) {
     _dirty = true;
@@ -666,6 +685,17 @@ void App::drawStatusBar() {
   _g.setTextColor(st.batteryPercent >= 0 && st.batteryPercent < 15 ? COLOR_BAD : FG);
   _g.drawString(buf, x, 1);
   x -= _g.textWidth(buf) + 6;
+
+  // Active physical keyboard layout; the switching hint exists only when there is something to switch.
+  if (Screen* s = top(); s && s->wantsText()) {
+    const UiSettings& settings = _svc.settings->get();
+    const uint8_t active = keylayouts::sanitizeActive(settings.keyboardLayout, settings.keyboardLayouts);
+    snprintf(buf, sizeof(buf), "%s%s", keylayouts::at(active).code,
+             keylayouts::enabledCount(settings.keyboardLayouts) > 1 ? " Ctrl+Space" : "");
+    _g.setTextColor(ACCENT);
+    _g.drawString(buf, x, 1);
+    x -= _g.textWidth(buf) + 6;
+  }
 
   if (st.bleEnabled) {
     _g.setTextColor(st.bleConnected ? ACCENT : DIM);

@@ -727,7 +727,9 @@ static_assert(offsetof(UiSettings, setupDone) == 107, "UX-1 field appended");
 static_assert(offsetof(UiSettings, telemetryMode) == 108, "B1 telemetry field appended (an older 108-byte file: nobody)");
 static_assert(offsetof(UiSettings, saver) == 109, "POWER-3 fields appended");
 static_assert(offsetof(UiSettings, motion) == 114, "HARDWARE-1 field appended");
-static_assert(sizeof(UiSettings) == 116, "the settings file grew: check DeviceSettings");
+static_assert(offsetof(UiSettings, keyboardLayout) == 115, "keyboard layout fields appended");
+static_assert(offsetof(UiSettings, keyboardLayouts) == 116, "enabled keyboard layouts appended");
+static_assert(sizeof(UiSettings) == 120, "the settings file grew: check DeviceSettings");
 
 TEST(older_settings_files_keep_the_flood_defaults) {
   UiSettings older;
@@ -740,6 +742,8 @@ TEST(older_settings_files_keep_the_flood_defaults) {
   CHECK(strcmp(s.nodeName, "Saved") == 0);
   CHECK_EQ(s.pathHashBytes, 1);
   CHECK_EQ(s.region[0], 0);
+  CHECK_EQ(s.keyboardLayout, 0);
+  CHECK_EQ(s.keyboardLayouts, 3);
 }
 
 // ============================================================ AirtimeMeter (RADIO-4)
@@ -4167,6 +4171,7 @@ TEST(reactions_parse_and_format) {
 #include "test_traceroute.h"
 #include "test_sharelink.h"
 #include "test_textmatch.h"
+#include "test_keylayouts.h"
 #include "test_repadmin.h"
 #include "test_reach.h"
 #include "test_safety.h"

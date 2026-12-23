@@ -1,4 +1,5 @@
 #include "SettingsScreens.h"
+#include "../KeyLayouts.h"
 #include "../drivers/AutoAdvert.h"
 #include "../drivers/PositionBlur.h"
 #include "../drivers/Telemetry.h"
@@ -40,9 +41,8 @@ bool TextInputScreen::onKey(App& app, const KeyEvent& e) {
     case KeyCode::Char:
       if (e.mods & MOD_ALT) {
         composeAccent(_buf, _max + 1, e.ch);
-      } else if (e.ch >= 0x20 && e.ch < 0x7F) {
-        char s[2] = {e.ch, 0};
-        utf8Append(_buf, _max + 1, s);
+      } else if (e.text[0]) {
+        utf8Append(_buf, _max + 1, e.text);
       }
       return true;
     default:
@@ -172,6 +172,7 @@ constexpr int TIMEOUT_COUNT = sizeof(TIMEOUTS) / sizeof(TIMEOUTS[0]);
 const char* label(int item) {
   switch (item) {
     case SettingsScreen::LANGUAGE: return "Language / Langue";
+    case SettingsScreen::KEYBOARDS: return tr("Keyboard layouts", "Dispositions clavier");
     case SettingsScreen::NAME: return tr("Name", "Nom");
     case SettingsScreen::RADIO: return tr("Radio preset", "Réglage radio");
     case SettingsScreen::RADIO_INFO: return tr("  Details", "  Détail");
@@ -326,6 +327,10 @@ void SettingsScreen::change(App& app, int item, int delta) {
       s.language = (uint8_t)((s.language + delta + LANG_COUNT) % LANG_COUNT);
       i18n::set(s.language);   // immediately, for the redraw that follows
       break;
+    case KEYBOARDS:
+      s.keyboardLayouts = keylayouts::stepMask(s.keyboardLayouts, delta);
+      s.keyboardLayout = keylayouts::sanitizeActive(s.keyboardLayout, s.keyboardLayouts);
+      break;
     default: return;
   }
   app.services().settings->save(s);
@@ -429,6 +434,12 @@ void SettingsScreen::formatValue(App& app, int item, char* out, size_t n) {
   out[0] = 0;
   switch (item) {
     case LANGUAGE: snprintf(out, n, "< %s >", i18n::name(s.language)); break;
+    case KEYBOARDS: {
+      char layouts[32];
+      keylayouts::formatMask(s.keyboardLayouts, layouts, sizeof(layouts));
+      snprintf(out, n, "< %s >", layouts);
+      break;
+    }
     case NAME: snprintf(out, n, "%s", s.nodeName); break;
     case RADIO: snprintf(out, n, "< %s >", RadioConfig::name(s)); break;
     case RADIO_INFO: snprintf(out, n, "%.3f BW%g SF%u", p.freqMHz, p.bwKHz, p.sf); break;

@@ -374,10 +374,7 @@ bool ChatScreen::onKey(App& app, const KeyEvent& e) {
       _selecting = false;
       size_t cap = _maxLen + 1;
       if (e.mods & MOD_ALT) composeAccent(_draft, cap, e.ch);
-      else if (e.ch >= 0x20 && e.ch < 0x7F) {
-        char s[2] = {e.ch, 0};
-        utf8Append(_draft, cap, s);
-      }
+      else if (e.text[0]) utf8Append(_draft, cap, e.text);
       draftChanged(app);
       return true;
     }
@@ -917,29 +914,21 @@ void ChatScreen::drawCompose(App& app, lgfx::LovyanGFX& g) {
   g.setFont(&fontText);
   size_t len = strlen(_draft);
   int counterW = 0;
-  char counter[24];
-  if (len && _draft[0] != '/') {
-    // What it will cost on air (MESSAGING-18): the time, and its share of the hourly limit where there is one
-    const RadioParams rp = RadioConfig::of(app.services().settings->get());
-    const int bytes = _key.kind == ConvKey::CHANNEL ? LoraAirtime::channelPacketBytes((int)strlen(_selfName), (int)len, false)
-                                                    : LoraAirtime::directPacketBytes((int)len);
-    const float s = LoraAirtime::micros(bytes, rp) / 1e6f;
-    const float limit = AirtimeMeter::limitPercent(rp.freqMHz);
-    if (limit > 0) snprintf(counter, sizeof(counter), "%.1fs %.2f%%", s, s * 100.0f / (36.0f * limit));
-    else snprintf(counter, sizeof(counter), "%.1fs", s);
-    if ((int)len > _maxLen - 40) {
-      const size_t o = strlen(counter);
-      snprintf(counter + o, sizeof(counter) - o, " %u/%d", (unsigned)len, _maxLen);
+  char counter[48];
+  if (len) {
+    counter[0] = 0;
+    if (_draft[0] != '/') {
+      // Airtime plus the bytes left: UTF-8 characters can consume more than one byte.
+      const RadioParams rp = RadioConfig::of(app.services().settings->get());
+      const int bytes = _key.kind == ConvKey::CHANNEL ? LoraAirtime::channelPacketBytes((int)strlen(_selfName), (int)len, false)
+                                                      : LoraAirtime::directPacketBytes((int)len);
+      const float s = LoraAirtime::micros(bytes, rp) / 1e6f;
+      const float limit = AirtimeMeter::limitPercent(rp.freqMHz);
+      if (limit > 0) snprintf(counter, sizeof(counter), "%.1fs %.2f%%", s, s * 100.0f / (36.0f * limit));
+      else snprintf(counter, sizeof(counter), "%.1fs", s);
     }
-    g.setFont(&fontSmall);
-    counterW = g.textWidth(counter) + 4;
-    g.setTextColor((int)len >= _maxLen ? COLOR_WARN : DIM);
-    g.setTextDatum(lgfx::top_right);
-    g.drawString(counter, SCREEN_W - 5, y + 4);
-    g.setTextDatum(lgfx::top_left);
-    g.setFont(&fontText);
-  } else if ((int)len > _maxLen - 40) {
-    snprintf(counter, sizeof(counter), "%u/%d", (unsigned)len, _maxLen);
+    const size_t o = strlen(counter);
+    snprintf(counter + o, sizeof(counter) - o, tr("%s%d B left", "%s%d o rest."), o ? " " : "", _maxLen - (int)len);
     g.setFont(&fontSmall);
     counterW = g.textWidth(counter) + 4;
     g.setTextColor((int)len >= _maxLen ? COLOR_WARN : DIM);
@@ -1072,9 +1061,8 @@ bool ContactsScreen::onKey(App& app, const KeyEvent& raw) {
       _list = ListState();
       return true;
     }
-    if (e.code == KeyCode::Char && e.ch >= ' ' && !(e.mods & (MOD_CTRL | MOD_ALT))) {
-      const size_t len = strlen(_query);
-      if (len + 1 < sizeof(_query)) { _query[len] = e.ch; _query[len + 1] = 0; }
+    if (e.code == KeyCode::Char && e.text[0] && !(e.mods & (MOD_CTRL | MOD_ALT))) {
+      utf8Append(_query, sizeof(_query), e.text);
       _list = ListState();
       _selKey = ConvKey();
       return true;

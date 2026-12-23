@@ -37,6 +37,24 @@ void utf8Copy(char* dst, size_t cap, const char* src) {
   dst[n] = 0;
 }
 
+void splitChannelText(const char* text, char* sender, size_t senderCap, char* body, size_t bodyCap) {
+  if (!text || !senderCap || !bodyCap) return;
+  const char* sep = strstr(text, ": ");
+  if (!sep) {
+    sender[0] = 0;
+    utf8Copy(body, bodyCap, text);
+    return;
+  }
+  size_t n = (size_t)(sep - text);
+  if (n >= senderCap) {
+    n = senderCap - 1;
+    while (n > 0 && (text[n] & 0xC0) == 0x80) n--;
+  }
+  memcpy(sender, text, n);
+  sender[n] = 0;
+  utf8Copy(body, bodyCap, sep + 2);
+}
+
 bool ConvKey::operator==(const ConvKey& o) const {
   return kind == o.kind && memcmp(id, o.id, sizeof(id)) == 0;
 }

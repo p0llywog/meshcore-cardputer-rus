@@ -41,6 +41,17 @@ size_t fold(const char* in, char* out, size_t cap) {
     char base = 0;
     if (cp < 0x80) base = (cp >= 'A' && cp <= 'Z') ? (char)(cp + 32) : (char)cp;
     else if (cp >= 0xC0 && cp <= 0x17F && cp - 0xC0 < sizeof(LATIN) - 1) base = LATIN[cp - 0xC0];
+    else if (cp >= 0x400 && cp <= 0x4FF) {
+      // Russian case folding, including Ё/ё, plus the paired letters of the basic Cyrillic block.
+      if (cp >= 0x410 && cp <= 0x42F) cp += 32;
+      else if (cp >= 0x400 && cp <= 0x40F) cp += 80;
+      else if (cp >= 0x460 && cp <= 0x481 && !(cp & 1)) cp++;
+      if (k + 2 >= cap) break;
+      out[k++] = (char)(0xC0 | (cp >> 6));
+      out[k++] = (char)(0x80 | (cp & 0x3F));
+      p += n;
+      continue;
+    }
     if (base) {
       if (k + 1 >= cap) break;
       out[k++] = base;
