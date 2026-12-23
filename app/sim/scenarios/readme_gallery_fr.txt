@@ -125,7 +125,7 @@ key `
 # Settings, Forest (theme file)
 theme Forest
 key s
-key .*11
+key .*12
 shot readme_fr_g7_settings_forest
 key `
 

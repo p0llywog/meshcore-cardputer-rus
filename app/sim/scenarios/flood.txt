@@ -9,7 +9,7 @@ sd off
 expect-setting pathbytes 1
 expect-setting region
 key s
-key .*4
+key .*5
 shot f1_flood_defaults
 
 # Region: free text, '#' removed, kept as typed

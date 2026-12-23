@@ -9,7 +9,7 @@ gps fix 9
 expect-setting dst 255
 expect-clock 14:00
 key s
-key .*7
+key .*8
 shot c00_summer_time_row
 key /
 expect-setting dst 2

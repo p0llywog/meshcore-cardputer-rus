@@ -5,7 +5,7 @@ contact Bob 2
 
 # Settings > Journal radio: empty at first
 key s
-key .*20
+key .*21
 key enter
 expect-screen Packets 0
 shot p1_empty

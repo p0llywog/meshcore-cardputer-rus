@@ -50,7 +50,7 @@ key `
 # --- Settings: nobody by default, then favourites, everyone, nobody again
 key s
 expect-setting telemetry 0
-key .*17
+key .*18
 shot t4_setting_nobody
 key /
 expect-setting telemetry 1

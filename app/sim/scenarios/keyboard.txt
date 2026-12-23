@@ -27,6 +27,7 @@ expect-screen Réglages
 tca 2 0 down
 tca 3 11
 tca 3 11
+tca 3 11
 tca 3 12
 tca 2 0 up
 expect-setting preset 1
