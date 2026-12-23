@@ -27,8 +27,16 @@ bool parseKeyName(const char* k, KeyEvent& e) {
       KeyEvent n = toNavigation(e);
       n.mods = e.mods;
       e = n;
-    } else if ((e.mods & MOD_SHIFT) && e.ch >= 'a' && e.ch <= 'z') {
-      e.ch -= 32;
+    } else if (e.mods & MOD_SHIFT) {
+      if (e.ch >= 'a' && e.ch <= 'z') {
+        e.ch -= 32;
+      } else {
+        // Keep serial/simulator key names identical to KeyMatrix's shifted punctuation.
+        const char* normal = "`1234567890-=[]\\;',./";
+        const char* shifted = "~!@#$%^&*()_+{}|:\"<>?";
+        const char* p = strchr(normal, e.ch);
+        if (p) e.ch = shifted[p - normal];
+      }
     }
   } else {
     return false;

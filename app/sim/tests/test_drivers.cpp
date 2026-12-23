@@ -147,6 +147,18 @@ TEST(keymatrix_every_key_matches_official_layout) {
   }
 }
 
+TEST(key_name_shift_matches_hardware_punctuation) {
+  const char* normal = "`1234567890-=[]\\;',./";
+  const char* shifted = "~!@#$%^&*()_+{}|:\"<>?";
+  for (const char* p = normal; *p; p++) {
+    char name[] = {'s', 'h', 'i', 'f', 't', '+', *p, 0};
+    KeyEvent e;
+    CHECK(parseKeyName(name, e));
+    CHECK_EQ(e.ch, shifted[p - normal]);
+    CHECK(e.mods & MOD_SHIFT);
+  }
+}
+
 TEST(keymatrix_all_80_tca_numbers_safe) {
   // 7x8 matrix = 56 keys used; every other code must be ignored without crashing.
   int valid = 0;
