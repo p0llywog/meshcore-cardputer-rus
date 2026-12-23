@@ -743,6 +743,7 @@ void App::drawStatusBar() {
   // Left title: truncate at a UTF-8 boundary rather than overlapping GPS/layout/battery.
   if (Screen* s = top(); s && x > 40) {
     char title[96];
+    _g.setTextDatum(lgfx::top_left);
     fitText(_g, s->title(), x - 40, title, sizeof(title));
     _g.setTextColor(ACCENT);
     _g.drawString(title, 36, 1);
