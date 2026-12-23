@@ -670,11 +670,7 @@ void App::drawStatusBar() {
   _g.setTextColor(FG);
   _g.drawString(buf, 2, 1);
 
-  // Then the current screen title
-  if (Screen* s = top()) {
-    _g.setTextColor(ACCENT);
-    _g.drawString(s->title(), 36, 1);
-  }
+  // The title is drawn after the right-side indicators, into the space actually left for it.
 
   // Right side, drawn right-to-left: battery, BLE, GPS, unread
   int x = SCREEN_W - 2;
@@ -741,6 +737,15 @@ void App::drawStatusBar() {
   if (_track.active()) {   // MAP-1: recording
     _g.setTextColor(COLOR_WARN);
     _g.drawString("TRK", x, 1);
+    x -= _g.textWidth("TRK") + 6;
+  }
+
+  // Left title: truncate at a UTF-8 boundary rather than overlapping GPS/layout/battery.
+  if (Screen* s = top(); s && x > 40) {
+    char title[96];
+    fitText(_g, s->title(), x - 40, title, sizeof(title));
+    _g.setTextColor(ACCENT);
+    _g.drawString(title, 36, 1);
   }
   _g.setTextDatum(lgfx::top_left);
 }
